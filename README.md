@@ -1,2 +1,2 @@
 # snp_finder
-R scripts for discriminatory SNPs discovery
+R scripts for discriminant SNPs discovery
