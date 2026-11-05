@@ -187,17 +187,6 @@ wheat_line_finder <- function(out_biomark, reference){
   return(df_wlf)
 }
 
-
-
-df <- read.csv(file = 'cursa_genotyping/df_snp_10_ramirez.txt', row.names = 1, sep = ',', check.names = F)
-
-snp_finder(df)
-
-res <- import_biomark_results('cursa_genotyping/260107_finale.xlsx')
-
-
-ref <- read.table('cursa_genotyping/reference.txt', check.names = F)
-
 res <- import_biomark_results('cursa_genotyping/example_biomark.xlsx')
 
 wlf <- wheat_line_finder(res, ref)
