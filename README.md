@@ -1,10 +1,10 @@
 # snp_finder
 
-R functions for (i) selecting a minimal set of SNPs able to discriminate a panel of varieties and (ii) identifying wheat lines/varieties from KASP/Biomark genotyping results by comparison with a reference SNP matrix.
+R functions for (i) selecting a restricted set of SNPs able to discriminate a panel of varieties and (ii) identifying wheat lines/varieties from KASP/Biomark genotyping results by comparison with a reference SNP matrix.
 
 These functions accompany the article:
 
-> **[Authors]** ([year]). *[Article title]*. [Journal], [volume]([issue]), [pages]. DOI: [article DOI]
+> **[Metelli, G.; Bonarrigo, M., Sestili, F.; Blasi E.; Masci, S.]** ([year]). *[A new high-throughput SNP-based KASP-powered approach for food traceability: durum wheat application at the grain deliveries centre stage]*. [Journal], [volume]([issue]), [pages]. DOI: [article DOI]
 
 ## Requirements
 
@@ -47,7 +47,7 @@ source("snp_finder.R")
 
 **`wheat_line_finder()`**
 
-- `out_biomark`: the output of `import_biomark_results()` on the Biomark Excel export (columns `Name`, `Assay` and `Final` are used). Allowed calls are `XX`, `YY` (homozygous) and `XY` (heterozygous). Duplicated sample names are not allowed.
+- `out_biomark`: the output of `import_biomark_results()` on the Biomark X9 Excel export (columns `Name`, `Assay` and `Final` are used). Allowed calls are `XX`, `YY` (homozygous) and `XY` (heterozygous). Duplicated sample names are not allowed.
 - `reference`: a `data.frame` with reference varieties in the row names and probes in the columns, containing `XX`, `YY` or `NA`. `NA` is treated as compatible with any allele.
 
 ## Test
@@ -58,14 +58,14 @@ The folder `cursa_genotyping/` contains example data. From the repository folder
 source("snp_finder.R")
 
 # 1. Selection of a minimal SNP set discriminating the varieties
-df <- read.csv("cursa_genotyping/df_snp_10_ramirez.txt",
+df <- read.csv("test_data/genotyping_data.txt",
                row.names = 1, sep = ",", check.names = FALSE)
 selected_snps <- snp_finder(df)
 selected_snps
 
 # 2. Identification of lines from Biomark results
-ref <- read.table("cursa_genotyping/reference.txt", check.names = FALSE)
-res <- import_biomark_results("cursa_genotyping/example_biomark.xlsx")
+ref <- read.table("test_data/reference.txt", check.names = FALSE)
+res <- import_biomark_results("test_data/example_biomark.xlsx")
 wlf <- wheat_line_finder(res, ref)
 wlf
 ```
@@ -96,19 +96,15 @@ write.csv(wlf, "line_finder_results.csv", row.names = FALSE)
 
 ```
 snp_finder.R          # functions
-cursa_genotyping/     # example data used in the test above
+test_data/     # example data used in the test above
 README.md
 LICENSE
 ```
 
 ## Citation
 
-If you use these functions, please cite the article above. A permanent archived version of this code is available on Zenodo: [Zenodo DOI].
+If you use these functions, please cite the article above.
 
 ## License
 
-Distributed under the [license name] license. See `LICENSE` for details.
-
-## Contact
-
-[Name Surname], [affiliation], [email]
+Distributed under the GPL-3.0 license. See `LICENSE` for details.
