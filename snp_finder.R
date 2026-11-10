@@ -108,7 +108,7 @@ snp_finder <- function(dataset){
   return(sel_probes)
 } 
 import_biomark_results <- function(path){
-  df <- read_xlsx(path = path)
+  df <- read_xlsx(path = path, .name_repair = "unique_quiet")
   col_names <- c('ID', 'Assay', 'AlleleX', 'AlleleY', 'Name', 'Type', 'Auto', 'confidence', 'Final','Converted', 'intX', 'intY', 'comment' )
   colnames(df) <- col_names
   df <- df[-c(1,2),]
