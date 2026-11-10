@@ -186,8 +186,3 @@ wheat_line_finder <- function(out_biomark, reference){
   )
   return(df_wlf)
 }
-
-res <- import_biomark_results('cursa_genotyping/example_biomark.xlsx')
-
-wlf <- wheat_line_finder(res, ref)
-
