@@ -173,7 +173,6 @@ wheat_line_finder <- function(out_biomark, reference){
   invalid_snps <- lapply(out, paste_results, "invalid_snps")
   hom_ratio <- sapply(out, homozigosity)
   invalids <- sapply(out, invalid_ratio)
-  # Crea il dataframe con i nomi delle liste e gli elementi vars, hom_snps, het_snps e invalid_snps
   df_wlf <- data.frame(
     Sample = names,
     Varieties = unlist(vars),
