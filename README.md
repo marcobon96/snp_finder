@@ -4,7 +4,8 @@ R functions for (i) selecting a restricted set of SNPs able to discriminate a pa
 
 These functions accompany the article:
 
-> **[Metelli, G.; Bonarrigo, M., Sestili, F.; Blasi E.; Masci, S.]** ([year]). *[A new high-throughput SNP-based KASP-powered approach for food traceability: durum wheat application at the grain deliveries centre stage]*. [Journal], [volume]([issue]), [pages]. DOI: [article DOI]
+> **Metelli, G., Bonarrigo, M., Sestili, F., Blasi, E., & Masci, S. (2027)**. A new high-throughput SNP-based KASP-powered approach for food traceability: Durum wheat application at the beginning of the pasta supply chain. Food Control, 195, 112881. https://doi.org/10.1016/j.foodcont.2026.112881
+
 
 ## Requirements
 
